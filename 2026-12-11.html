@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주식 호재 뉴스 - 2026년 12월 11일</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Malgun Gothic', '맑은 고딕', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        
+        .sort-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .sort-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #e0e0e0;
+            color: #555;
+        }
+        
+        .sort-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .sort-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .filter-section h3 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            border-radius: 20px;
+            background: white;
+            color: #667eea;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .news-card.hidden {
+            display: none;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            border-radius: 10px;
+        }
+        
+        .stat-item .number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-item .label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .news-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        
+        .news-card .score-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .news-card .new-badge {
+            position: absolute;
+            top: 20px;
+            right: 110px;
+            background: #e74c3c;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .news-card .title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-right: 100px;
+            line-height: 1.4;
+        }
+        
+        .news-card .title a {
+            color: #2c3e50;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .news-card .title a:hover {
+            color: #667eea;
+        }
+        
+        .keywords {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .keyword {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .keyword.high {
+            background: #e74c3c;
+        }
+        
+        .keyword.medium {
+            background: #f39c12;
+        }
+        
+        .summary {
+            color: #555;
+            margin: 15px 0;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        
+        .meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .link-btn {
+            background: #3498db;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: #2980b9;
+        }
+        
+        .no-news {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 12px;
+            color: #7f8c8d;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .news-card {
+                padding: 20px;
+            }
+            
+            .news-card .title {
+                font-size: 18px;
+            }
+            
+            .news-card .score-badge {
+                position: static;
+                display: inline-block;
+                margin-bottom: 10px;
+            }
+            
+            .news-card .new-badge {
+                position: static;
+                display: inline-block;
+                margin-bottom: 10px;
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📈 주식 호재 뉴스</h1>
+            <p class="subtitle">2026년 12월 11일 수집</p>
+            
+            <div class="sort-buttons">
+                <button class="sort-btn active" onclick="sortByTime()">⏱️ 최신순</button>
+                <button class="sort-btn" onclick="sortByScore()">⭐ 점수순</button>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="number">23</div>
+                    <div class="label">전체 뉴스</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">5</div>
+                    <div class="label">고득점 (7점 이상)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">08:59</div>
+                    <div class="label">마지막 업데이트 (KST)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="filter-section">
+            <h3>📅 날짜 필터</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn" data-days="0" onclick="filterByDate(0)">오늘</button>
+                <button class="filter-btn" data-days="1" onclick="filterByDate(1)">어제</button>
+                <button class="filter-btn" data-days="3" onclick="filterByDate(3)">최근 3일</button>
+                <button class="filter-btn" data-days="7" onclick="filterByDate(7)">최근 7일</button>
+                <button class="filter-btn" data-days="30" onclick="filterByDate(30)">최근 30일</button>
+            </div>
+        </div>
+        
+        
+        <div id="news-container">
+            
+            <div class="news-card" data-score="5.5" data-time="2026-12-11 08:51:00">
+                
+                <div class="new-badge">🔥 NEW</div>
+                
+                <div class="score-badge">5.5점</div>
+                
+                <div class="title">
+                    <a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE9weWdhMHZfWTlZTXZvUzlSaFZKV0FQak5EeVA3UmlBZlNyTWROY2E3OUZscWZFcmRhd3dPczNuYjV0azFSLS03UjBYS2I4bFJkT3I1eQ?oc=5" target="_blank">흥국證 “SK, 자회사 실적 개선에 주주환원 확대⋯목표가 79만원↑” - 이투데이</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        실적 개선
+                    </span>
+                    
+                    <span class="keyword high">
+                        확대
+                    </span>
+                    
+                    <span class="keyword medium">
+                        실적 개선
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE9weWdhMHZfWTlZTXZvUzlSaFZKV0FQak5EeVA3UmlBZlNyTWROY2E3OUZscWZFcmRhd3dPczNuYjV0azFSLS03UjBYS2I4bFJkT3I1eQ?oc=5" target="_blank">흥국證 “SK, 자회사 ...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 구글뉴스_반도체
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 8분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 08:51:00 KST)
+                    </div>
+                    <a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE9weWdhMHZfWTlZTXZvUzlSaFZKV0FQak5EeVA3UmlBZlNyTWROY2E3OUZscWZFcmRhd3dPczNuYjV0azFSLS03UjBYS2I4bFJkT3I1eQ?oc=5" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="7.5" data-time="2026-12-11 08:48:00">
+                
+                <div class="new-badge">🔥 NEW</div>
+                
+                <div class="score-badge">7.5점</div>
+                
+                <div class="title">
+                    <a href="https://www.donga.com/news/Inter/article/all/20261211/135181858/1" target="_blank">AI업계 흔들었던 中딥시크…기업가치 332조 목표 상장 추진</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        상장
+                    </span>
+                    
+                    <span class="keyword high">
+                        IPO
+                    </span>
+                    
+                    <span class="keyword medium">
+                        역대 최대
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <img align="left" hspace="10" src="https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/11/135181866.1.jpg" vspace="10" />중국 인공지능(AI) 스타트업 딥시크가 기업가치 2500억 달러(약 332조 원)를 목표로 기업공개(IPO)를 추진 중인 것으로 알려졌다. 로이터통신은 ...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 동아일보_경제
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 11분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 08:48:00 KST)
+                    </div>
+                    <a href="https://www.donga.com/news/Inter/article/all/20261211/135181858/1" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="5.5" data-time="2026-12-11 08:36:30">
+                
+                <div class="new-badge">🔥 NEW</div>
+                
+                <div class="score-badge">5.5점</div>
+                
+                <div class="title">
+                    <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE91dGN3TzFsUXF1V2ZENmhKUXBuLXRBR1ZZVHpKYm9yekREdXVqU0Q5RGJlQU1QTTBUbzRtU3Z3OV9SQkx0bDZ4dm5JdEJqVi1iMVh6SThiZkVjb0xxaG4ySEZCTUo?oc=5" target="_blank">SK, 자회사 실적 개선·주주환원 확대…목표가↑-흥국證 - PRESS9</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        실적 개선
+                    </span>
+                    
+                    <span class="keyword high">
+                        확대
+                    </span>
+                    
+                    <span class="keyword medium">
+                        실적 개선
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE91dGN3TzFsUXF1V2ZENmhKUXBuLXRBR1ZZVHpKYm9yekREdXVqU0Q5RGJlQU1QTTBUbzRtU3Z3OV9SQkx0bDZ4dm5JdEJqVi1iMVh6SThiZkVjb0xxaG4ySEZCTUo?oc=5" target="...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 구글뉴스_반도체
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 23분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 08:36:30 KST)
+                    </div>
+                    <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE91dGN3TzFsUXF1V2ZENmhKUXBuLXRBR1ZZVHpKYm9yekREdXVqU0Q5RGJlQU1QTTBUbzRtU3Z3OV9SQkx0bDZ4dm5JdEJqVi1iMVh6SThiZkVjb0xxaG4ySEZCTUo?oc=5" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="6.0" data-time="2026-12-11 08:16:54">
+                
+                <div class="new-badge">🔥 NEW</div>
+                
+                <div class="score-badge">6.0점</div>
+                
+                <div class="title">
+                    <a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE9iQ0d6S1FYMUZYdGRUZWQwWjZmb0JGaVd3MWM5NDI4UlZTaEVhdEpDdkdaWG0xMk9xME1SNi1pejB2dTlVb1laUG5PaGlzRFcwTTlieEVkQUQ?oc=5" target="_blank">Ciena Shares Fall 6% as Revenue Jumps 33% and Buyback Expands - www.tokenpost.com</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        jumps
+                    </span>
+                    
+                    <span class="keyword high">
+                        buyback
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE9iQ0d6S1FYMUZYdGRUZWQwWjZmb0JGaVd3MWM5NDI4UlZTaEVhdEpDdkdaWG0xMk9xME1SNi1pejB2dTlVb1laUG5PaGlzRFcwTTlieEVkQUQ?oc=5" target="_blank">Ciena Sh...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 구글뉴스_Buyback
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 42분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 08:16:54 KST)
+                    </div>
+                    <a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE9iQ0d6S1FYMUZYdGRUZWQwWjZmb0JGaVd3MWM5NDI4UlZTaEVhdEpDdkdaWG0xMk9xME1SNi1pejB2dTlVb1laUG5PaGlzRFcwTTlieEVkQUQ?oc=5" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="6.0" data-time="2026-12-11 08:08:04">
+                
+                <div class="new-badge">🔥 NEW</div>
+                
+                <div class="score-badge">6.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.mk.co.kr/news/stock/12231653" target="_blank">“달바글로벌, 4분기 영업익 73% 증가할 듯”…목표가 20만원으로 쑥</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        수익성 개선
+                    </span>
+                    
+                    <span class="keyword high">
+                        성장
+                    </span>
+                    
+                    <span class="keyword medium">
+                        투자
+                    </span>
+                    
+                    <span class="keyword medium">
+                        증가
+                    </span>
+                    
+                    <span class="keyword ">
+                        매수
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    하나증권은 11일 달바글로벌에 대해 해외 시장 성장세가 이어지는 가운데 수익성 개선이 기대된다며 목표주가를 기존 18만5000원에서 20만원으로 올렸다. 투자의견은 ‘매수’를 유지..
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 매일경제
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 51분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 08:08:04 KST)
+                    </div>
+                    <a href="https://www.mk.co.kr/news/stock/12231653" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="5.0" data-time="2026-12-11 08:01:01">
+                
+                <div class="new-badge">🔥 NEW</div>
+                
+                <div class="score-badge">5.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.fool.com/earnings/takeaways/2026/12/10/great-elm-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001" target="_blank">Great Elm: 3 Key Takeaways for Long-Term Investors</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        exceeds
+                    </span>
+                    
+                    <span class="keyword high">
+                        invest
+                    </span>
+                    
+                    <span class="keyword medium">
+                        investment
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    Great Elm's dividend now exceeds its net investment income, so the private credit pivot in sourcing could determine whether that payout holds.
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 Motley_Fool
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 58분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 08:01:01 KST)
+                    </div>
+                    <a href="https://www.fool.com/earnings/takeaways/2026/12/10/great-elm-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="6.0" data-time="2026-12-11 07:30:00">
+                
+                <div class="score-badge">6.0점</div>
+                
+                <div class="title">
+                    <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5vSWhVNXhqS20xbWxoanFYWm9JQ1R1TzV3SDlUcUdMY041VGNmVGZVX2JDeDdnQXZEWVZMRHpQZ1U3TU5kcFlRT004bjdZNDVuM2Rrb3h6cXZJRVJ5WFZMUWpyMWVIQTloVEtncHVGNENwN00?oc=5" target="_blank">[시큐리티핫이슈] AI 공포 속 '보안 몸값' 급등...주가 급등·M&A 확산 - 디지털투데이</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        M&A
+                    </span>
+                    
+                    <span class="keyword high">
+                        주가 급등
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5vSWhVNXhqS20xbWxoanFYWm9JQ1R1TzV3SDlUcUdMY041VGNmVGZVX2JDeDdnQXZEWVZMRHpQZ1U3TU5kcFlRT004bjdZNDVuM2Rrb3h6cXZJRVJ5WFZMUWpyMWVIQTloVEtncHVGNE...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 구글뉴스_M&A
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 1시간 29분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 07:30:00 KST)
+                    </div>
+                    <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5vSWhVNXhqS20xbWxoanFYWm9JQ1R1TzV3SDlUcUdMY041VGNmVGZVX2JDeDdnQXZEWVZMRHpQZ1U3TU5kcFlRT004bjdZNDVuM2Rrb3h6cXZJRVJ5WFZMUWpyMWVIQTloVEtncHVGNENwN00?oc=5" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="7.0" data-time="2026-12-11 07:22:23">
+                
+                <div class="score-badge">7.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.bloomberg.com/news/articles/2026-12-10/stock-market-today-dow-s-p-live-updates" target="_blank">US Stock Futures Drop on AI Jitters, Dollar Jumps: Markets Wrap</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        jumps
+                    </span>
+                    
+                    <span class="keyword high">
+                        technology
+                    </span>
+                    
+                    <span class="keyword medium">
+                        rising
+                    </span>
+                    
+                    <span class="keyword medium">
+                        gain
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    US equity-index futures fell alongside Asian contracts as jitters over the rising cost of financing the artificial-intelligence buildout and prospects of further Fed tightening sparked a rout in techn...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 Bloomberg_Markets
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 1시간 37분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 07:22:23 KST)
+                    </div>
+                    <a href="https://www.bloomberg.com/news/articles/2026-12-10/stock-market-today-dow-s-p-live-updates" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="6.0" data-time="2026-12-11 06:15:21">
+                
+                <div class="score-badge">6.0점</div>
+                
+                <div class="title">
+                    <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNclBFN09hVHpxTVpsS3pmZGx5MVBvSnNxeW5OZDhHLXQ4UW1VVEJnOU9CYXY2R2UxRzVNdndLY2p1TFk5cVFqdWEzeUViZXN0dkNETzBOQXFqUHEtVU5fQXlYWTlxWGZ1TWtKLWlndXNJR0xHYnl5WmR4eXJNbDEzX2F2UE1Cb1hQWmJXaDV1c0NJRExYTU5EVjdLdURLZw?oc=5" target="_blank">Crown sets $2.5B share buyback plan - TradingView</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        buyback
+                    </span>
+                    
+                    <span class="keyword high">
+                        share buyback
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNclBFN09hVHpxTVpsS3pmZGx5MVBvSnNxeW5OZDhHLXQ4UW1VVEJnOU9CYXY2R2UxRzVNdndLY2p1TFk5cVFqdWEzeUViZXN0dkNETzBOQXFqUHEtVU5fQXlYWTlxWGZ1TWtKLWlndX...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 구글뉴스_Buyback
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 2시간 44분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 06:15:21 KST)
+                    </div>
+                    <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNclBFN09hVHpxTVpsS3pmZGx5MVBvSnNxeW5OZDhHLXQ4UW1VVEJnOU9CYXY2R2UxRzVNdndLY2p1TFk5cVFqdWEzeUViZXN0dkNETzBOQXFqUHEtVU5fQXlYWTlxWGZ1TWtKLWlndXNJR0xHYnl5WmR4eXJNbDEzX2F2UE1Cb1hQWmJXaDV1c0NJRExYTU5EVjdLdURLZw?oc=5" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="6.0" data-time="2026-12-11 06:05:00">
+                
+                <div class="score-badge">6.0점</div>
+                
+                <div class="title">
+                    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPYldHU3B5elhGWmotN3dROTNsN0R1LXloQXRLMFpQMG4tcFllampGcEh3SDktLTRDU0FOOFVTUlExaDNzVS1yZi04Rkdnd1ZXMmZnalh4WWdwZmU3dHVmZHNqRUtZYkpZbENtN0RNM0lzVTc3TTBLcGpxcUxuZTRqVjZZUUJLWjZscUVRZE8wYVdrbU1sQ1hucTJwZFZXSEhZSjRPYlJjRy1yZkx2dGxjMUticWdHS1BXOVZuaGl5RQ?oc=5" target="_blank">Argan Raises Share Buyback From $200 Million to $300 Million - StockTitan</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        buyback
+                    </span>
+                    
+                    <span class="keyword high">
+                        share buyback
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPYldHU3B5elhGWmotN3dROTNsN0R1LXloQXRLMFpQMG4tcFllampGcEh3SDktLTRDU0FOOFVTUlExaDNzVS1yZi04Rkdnd1ZXMmZnalh4WWdwZmU3dHVmZHNqRUtZYkpZbENtN0RNM0...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 구글뉴스_Buyback
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 2시간 54분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 06:05:00 KST)
+                    </div>
+                    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPYldHU3B5elhGWmotN3dROTNsN0R1LXloQXRLMFpQMG4tcFllampGcEh3SDktLTRDU0FOOFVTUlExaDNzVS1yZi04Rkdnd1ZXMmZnalh4WWdwZmU3dHVmZHNqRUtZYkpZbENtN0RNM0lzVTc3TTBLcGpxcUxuZTRqVjZZUUJLWjZscUVRZE8wYVdrbU1sQ1hucTJwZFZXSEhZSjRPYlJjRy1yZkx2dGxjMUticWdHS1BXOVZuaGl5RQ?oc=5" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="6.0" data-time="2026-12-11 04:37:00">
+                
+                <div class="score-badge">6.0점</div>
+                
+                <div class="title">
+                    <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOd0pGaUY3LTVrZEh6Q3d2d3V5N1RlRVJCSVgxRVpKcEZvc1gxNl9aQmFtNU10dms1Mno3LTM3NHBDZE9IWDNWbVg2aTQ2aktkVEo2Z3h1UlFiMjhlNnJsS0I1cGNIRjQ4UFFvbVN5Y3ZSNkdIMjdLOEhncHNub0Z2TEtwZnVoNnBxbUljOEJYckU?oc=5" target="_blank">InnovAge Board OKs $25M Share Buyback - Briefs Finance</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        buyback
+                    </span>
+                    
+                    <span class="keyword high">
+                        share buyback
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOd0pGaUY3LTVrZEh6Q3d2d3V5N1RlRVJCSVgxRVpKcEZvc1gxNl9aQmFtNU10dms1Mno3LTM3NHBDZE9IWDNWbVg2aTQ2aktkVEo2Z3h1UlFiMjhlNnJsS0I1cGNIRjQ4UFFvbVN5Y3...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 구글뉴스_Buyback
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 4시간 22분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 04:37:00 KST)
+                    </div>
+                    <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOd0pGaUY3LTVrZEh6Q3d2d3V5N1RlRVJCSVgxRVpKcEZvc1gxNl9aQmFtNU10dms1Mno3LTM3NHBDZE9IWDNWbVg2aTQ2aktkVEo2Z3h1UlFiMjhlNnJsS0I1cGNIRjQ4UFFvbVN5Y3ZSNkdIMjdLOEhncHNub0Z2TEtwZnVoNnBxbUljOEJYckU?oc=5" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="6.0" data-time="2026-12-11 04:30:50">
+                
+                <div class="score-badge">6.0점</div>
+                
+                <div class="title">
+                    <a href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxNSlRva3BvaDd2QVNlU2dHVV9RSG5tNzI3bXZZckZYQWtGTFdOUHVhemJ0NnpmRVVtLTU3bDhXVk9jZnpTdXd0bjZFYU5xT3JJNUpkSU5SdmJsamdpeGtRN2lrY1drUkFTVzU5YTRXR1NCUW0xc3dCRm9pbnpOUGZlcHdiRnc4SEFrY0dkU1NXem1GMFRyVVgzX2RKckZCdW1CLXlsTlJIa3NiZGl1QXJVSEVRX3JzZk9ER3N4TXhuaExFVmRlV1p4YXRHUlVWc2xhajNPbnRwQmpDYktDejRKTGpXUjVCRmtyZ1NCV3g3T1BrSVh6UnctSXpfTjRSZzQ?oc=5" target="_blank">One Liberty Properties declares 136th consecutive quarterly dividend and renews USD 14 million share buyback programme - PropNewsTime</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        buyback
+                    </span>
+                    
+                    <span class="keyword high">
+                        share buyback
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <a href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxNSlRva3BvaDd2QVNlU2dHVV9RSG5tNzI3bXZZckZYQWtGTFdOUHVhemJ0NnpmRVVtLTU3bDhXVk9jZnpTdXd0bjZFYU5xT3JJNUpkSU5SdmJsamdpeGtRN2lrY1drUkFTVzU5YTRXR1...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 구글뉴스_Buyback
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 4시간 29분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 04:30:50 KST)
+                    </div>
+                    <a href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxNSlRva3BvaDd2QVNlU2dHVV9RSG5tNzI3bXZZckZYQWtGTFdOUHVhemJ0NnpmRVVtLTU3bDhXVk9jZnpTdXd0bjZFYU5xT3JJNUpkSU5SdmJsamdpeGtRN2lrY1drUkFTVzU5YTRXR1NCUW0xc3dCRm9pbnpOUGZlcHdiRnc4SEFrY0dkU1NXem1GMFRyVVgzX2RKckZCdW1CLXlsTlJIa3NiZGl1QXJVSEVRX3JzZk9ER3N4TXhuaExFVmRlV1p4YXRHUlVWc2xhajNPbnRwQmpDYktDejRKTGpXUjVCRmtyZ1NCV3g3T1BrSVh6UnctSXpfTjRSZzQ?oc=5" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="5.0" data-time="2026-12-11 04:30:00">
+                
+                <div class="score-badge">5.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.donga.com/news/Economy/article/all/20261210/135171625/2" target="_blank">드론 활용 ‘공간 AI’로 철도 안전 지킨다</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        신기술
+                    </span>
+                    
+                    <span class="keyword high">
+                        연구개발
+                    </span>
+                    
+                    <span class="keyword medium">
+                        개발
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <img align="left" hspace="10" src="https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/10/135171624.3.jpg" vspace="10" />더픽트(PICT)는 드론과 디지털 트윈 등 정보통신기술을 활용해 현실 공간을 인공지능(AI)이 읽을 수 있는 데이터로 바꾸는 ‘공간 AI’ 기업이다. 전...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 동아일보_경제
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 4시간 29분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 04:30:00 KST)
+                    </div>
+                    <a href="https://www.donga.com/news/Economy/article/all/20261210/135171625/2" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="8.0" data-time="2026-12-11 03:45:38">
+                
+                <div class="score-badge">8.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.investors.com/news/technology/anthropic-stock-ipo-ant-evercore-initiation-outperform/" target="_blank">Rosenblatt, Evercore ISI Rate Anthropic Stock A Buy On Enterprise Growth</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        IPO
+                    </span>
+                    
+                    <span class="keyword high">
+                        technology
+                    </span>
+                    
+                    <span class="keyword medium">
+                        growth
+                    </span>
+                    
+                    <span class="keyword medium">
+                        buy rating
+                    </span>
+                    
+                    <span class="keyword ">
+                        invest
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <p>Evercore ISI and Rosenblatt started coverage of Anthropic stock with buy ratings, citing a big enterprise market opportunity.</p>
+<p>The post <a href="https://www.investors.com/news/technology/anth...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 Investors_Daily
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 5시간 14분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 03:45:38 KST)
+                    </div>
+                    <a href="https://www.investors.com/news/technology/anthropic-stock-ipo-ant-evercore-initiation-outperform/" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="8.0" data-time="2026-12-11 03:02:16">
+                
+                <div class="score-badge">8.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.benzinga.com/m-a/26/12/64049208/analyst-calls-halia-acquisition-a-reasonable-strategic-fit-for-bristol-myers" target="_blank">Analyst Calls Halia Acquisition A 'Reasonable Strategic Fit' For Bristol Myers</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        patent
+                    </span>
+                    
+                    <span class="keyword high">
+                        acquisition
+                    </span>
+                    
+                    <span class="keyword medium">
+                        strategic
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <p class="wp-block-paragraph"><strong>Bristol Myers Squibb Company</strong> <a class="ticker-link" href="https://www.benzinga.com/quote/BMY" target="_blank">(NYSE:BMY)</a> announced Thursday a definit...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 Benzinga_News
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 5시간 57분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 03:02:16 KST)
+                    </div>
+                    <a href="https://www.benzinga.com/m-a/26/12/64049208/analyst-calls-halia-acquisition-a-reasonable-strategic-fit-for-bristol-myers" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="6.0" data-time="2026-12-11 02:47:02">
+                
+                <div class="score-badge">6.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.investors.com/research/ibd-stock-of-the-day/unity-software-improved-profitability-takeover-talk/" target="_blank">Unity Software, IBD Stock Of The Day, Gets Lift From Improved Profitability</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        strong earnings
+                    </span>
+                    
+                    <span class="keyword high">
+                        improved
+                    </span>
+                    
+                    <span class="keyword medium">
+                        invest
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <p>Unity Software is the IBD Stock Of The Day as shares of the video game toolmaker advance on strong earnings and takeover speculation.</p>
+<p>The post <a href="https://www.investors.com/research/ibd...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 Investors_Daily
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 6시간 12분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 02:47:02 KST)
+                    </div>
+                    <a href="https://www.investors.com/research/ibd-stock-of-the-day/unity-software-improved-profitability-takeover-talk/" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="6.0" data-time="2026-12-11 01:16:10">
+                
+                <div class="score-badge">6.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.investors.com/news/technology/palantir-stock-pltr-aipcon-thinking-machines-lab/" target="_blank">Palantir Expands 'Sovereign AI' Strategy As Anthropic, OpenAI Competition Grows</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        partnership
+                    </span>
+                    
+                    <span class="keyword high">
+                        technology
+                    </span>
+                    
+                    <span class="keyword medium">
+                        grows
+                    </span>
+                    
+                    <span class="keyword medium">
+                        invest
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <p>Palantir announced a partnership with AI system maker Thinking Machines Lab at a customer conference. </p>
+<p>The post <a href="https://www.investors.com/news/technology/palantir-stock-pltr-aipcon-...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 Investors_Daily
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 7시간 43분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 01:16:10 KST)
+                    </div>
+                    <a href="https://www.investors.com/news/technology/palantir-stock-pltr-aipcon-thinking-machines-lab/" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="5.0" data-time="2026-12-11 00:30:00">
+                
+                <div class="score-badge">5.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.donga.com/news/Economy/article/all/20261210/135179760/2" target="_blank">반도체株 훈풍… 브로드컴 호실적에 마이크론 자사주 제한 해제</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        자사주 매입
+                    </span>
+                    
+                    <span class="keyword high">
+                        증가
+                    </span>
+                    
+                    <span class="keyword medium">
+                        호실적
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <img align="left" hspace="10" src="https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/10/135181107.1.jpg" vspace="10" />메모리 반도체 가격의 ‘피크아웃(정점 통과)’ 우려로 위축됐던 반도체 업계에 브로드컴의 호실적과 마이크론의 자사주 매입 제한 해제가 훈풍을 불어넣었다. ...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 동아일보_경제
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 8시간 29분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-11 00:30:00 KST)
+                    </div>
+                    <a href="https://www.donga.com/news/Economy/article/all/20261210/135179760/2" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="6.0" data-time="2026-12-10 23:23:18">
+                
+                <div class="score-badge">6.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.newsis.com/view/NISX20261210_0003904553" target="_blank">[올댓차이나] 딥시크, 기업가치 2500억＄ 목표로 IPO 추진…내년 중반 커촹판 상장 전망</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        상장
+                    </span>
+                    
+                    <span class="keyword high">
+                        IPO
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <p><img src="https://image.newsis.com/2025/01/31/NISI20250131_0000072604_web.jpg?rnd=20250206155702" /></p><br />[서울=뉴시스]이재준 기자 = 중국 인공지능(AI) 스타트업 딥시크(DeepSeek 深度求索)가 기업공개(IPO)를 통해 기업가치를 2500억 달러(약 33...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 뉴시스_경제
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 9시간 36분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-10 23:23:18 KST)
+                    </div>
+                    <a href="https://www.newsis.com/view/NISX20261210_0003904553" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="7.0" data-time="2026-12-10 17:36:16">
+                
+                <div class="score-badge">7.0점</div>
+                
+                <div class="title">
+                    <a href="https://www.newsis.com/view/NISX20261210_0003904303" target="_blank">[올댓차이나] 대만 증시, 美 반도체주 급등에 반등 마감…0.64%↑</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        주가 급등
+                    </span>
+                    
+                    <span class="keyword high">
+                        투자
+                    </span>
+                    
+                    <span class="keyword medium">
+                        상승
+                    </span>
+                    
+                    <span class="keyword medium">
+                        매수
+                    </span>
+                    
+                    <span class="keyword ">
+                        긍정적
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <p><img src="https://image.newsis.com/2015/07/06/NISI20150706_0011134197_web.jpg?rnd=20240108002132" /></p><br />[서울=뉴시스]이재준 기자 = 대만 타이베이 증시는 10일 전날 뉴욕 증시에서 반도체주가 급등한데 힘입어 관련주에 매수가 선행하면서 반등 마감했다.<br /...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 뉴시스_경제
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 15시간 23분 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-10 17:36:16 KST)
+                    </div>
+                    <a href="https://www.newsis.com/view/NISX20261210_0003904303" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="5.0" data-time="2026-12-07 22:44:00">
+                
+                <div class="score-badge">5.0점</div>
+                
+                <div class="title">
+                    <a href="https://investorplace.com/hypergrowthinvesting/2026/12/the-ai-boom-isnt-over-heres-what-to-do-next/" target="_blank">The AI Boom Isn’t Over: Here’s What to Do Next</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        record earnings
+                    </span>
+                    
+                    <span class="keyword high">
+                        invest
+                    </span>
+                    
+                    <span class="keyword medium">
+                        investment
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <p><a href="https://investorplace.com">InvestorPlace - Stock Market News, Stock Advice &amp; Trading Tips</a></p>
+<p>Nvidia, Marvell, and other major semiconductor companies have benefited from unprec...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 InvestorPlace
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 3일 10시간 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-07 22:44:00 KST)
+                    </div>
+                    <a href="https://investorplace.com/hypergrowthinvesting/2026/12/the-ai-boom-isnt-over-heres-what-to-do-next/" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="5.0" data-time="2026-12-06 22:55:00">
+                
+                <div class="score-badge">5.0점</div>
+                
+                <div class="title">
+                    <a href="https://investorplace.com/hypergrowthinvesting/2026/12/what-the-anthropic-ipo-really-means-for-the-ai-trade/" target="_blank">What the Anthropic IPO Really Means for the AI Trade</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        IPO
+                    </span>
+                    
+                    <span class="keyword high">
+                        growth
+                    </span>
+                    
+                    <span class="keyword medium">
+                        invest
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <p><a href="https://investorplace.com">InvestorPlace - Stock Market News, Stock Advice &amp; Trading Tips</a></p>
+<p>Anthropic's IPO and faster AI agents highlight the risk of delayed profits and over...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 InvestorPlace
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 4일 10시간 전
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-12-06 22:55:00 KST)
+                    </div>
+                    <a href="https://investorplace.com/hypergrowthinvesting/2026/12/what-the-anthropic-ipo-really-means-for-the-ai-trade/" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card" data-score="5.0" data-time="2026-11-30 02:00:00">
+                
+                <div class="score-badge">5.0점</div>
+                
+                <div class="title">
+                    <a href="https://investorplace.com/2026/11/anthropics-2-trillion-debut-billion-dollar-warning/" target="_blank">Anthropic’s $2 Trillion Debut Comes With a Billion-Dollar Warning</a>
+                </div>
+                
+                <div class="keywords">
+                    
+                    <span class="keyword high">
+                        IPO
+                    </span>
+                    
+                    <span class="keyword high">
+                        growth
+                    </span>
+                    
+                    <span class="keyword medium">
+                        invest
+                    </span>
+                    
+                </div>
+                
+                
+                <div class="summary">
+                    <p><a href="https://investorplace.com">InvestorPlace - Stock Market News, Stock Advice &amp; Trading Tips</a></p>
+<p>Eric Fry looks at Anthropic's recent blockbuster IPO through a different lens. Rath...
+                </div>
+                
+                
+                <div class="meta">
+                    <div class="meta-item">
+                        📰 InvestorPlace
+                    </div>
+                    <div class="meta-item" style="color: #e74c3c; font-weight: 600;">
+                        🕐 2026-11-30 02:00
+                    </div>
+                    <div class="meta-item" style="color: #95a5a6; font-size: 12px;">
+                        (2026-11-30 02:00:00 KST)
+                    </div>
+                    <a href="https://investorplace.com/2026/11/anthropics-2-trillion-debut-billion-dollar-warning/" target="_blank" class="link-btn">
+                        원문 보기 →
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+        
+        
+        <div class="footer">
+            <p>🤖 자동 생성된 호재 뉴스 리포트</p>
+            <p>5분마다 자동 업데이트 | 개인 투자 참고용</p>
+        </div>
+    </div>
+    
+    <script>
+        // 현재 정렬 상태
+        let currentSort = 'time';
+        // 현재 필터 상태 (null이면 전체)
+        let currentFilter = null;
+        
+        // 날짜 필터링
+        function filterByDate(days) {
+            const button = event.target;
+            
+            // 이미 선택된 버튼을 다시 클릭하면 해제
+            if (currentFilter === days) {
+                currentFilter = null;
+                button.classList.remove('active');
+                showAllNews();
+                return;
+            }
+            
+            // 필터 적용
+            currentFilter = days;
+            
+            // 버튼 상태 업데이트
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            
+            // 날짜 필터링
+            const now = new Date();
+            const cards = document.querySelectorAll('.news-card');
+            
+            cards.forEach(card => {
+                const newsTime = new Date(card.dataset.time);
+                const diffDays = (now - newsTime) / (1000 * 60 * 60 * 24);
+                
+                if (days === 0) {
+                    // 오늘: 24시간 이내
+                    if (diffDays <= 1) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                } else if (days === 1) {
+                    // 어제: 24~48시간
+                    if (diffDays > 1 && diffDays <= 2) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                } else {
+                    // N일: N일 이내
+                    if (diffDays <= days) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+            
+            smoothScroll();
+        }
+        
+        // 전체 뉴스 표시
+        function showAllNews() {
+            document.querySelectorAll('.news-card').forEach(card => {
+                card.classList.remove('hidden');
+            });
+        }
+        
+        // 최신순 정렬
+        function sortByTime() {
+            if (currentSort === 'time') return;
+            currentSort = 'time';
+            
+            // 버튼 활성화 상태 변경
+            document.querySelectorAll('.sort-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // 뉴스 카드들 가져오기
+            const container = document.getElementById('news-container');
+            const cards = Array.from(container.getElementsByClassName('news-card'));
+            
+            // 시간순 정렬 (최신이 위)
+            cards.sort((a, b) => {
+                const timeA = new Date(a.dataset.time);
+                const timeB = new Date(b.dataset.time);
+                return timeB - timeA;  // 내림차순
+            });
+            
+            // 다시 배치
+            cards.forEach(card => container.appendChild(card));
+            
+            // 스크롤 애니메이션
+            smoothScroll();
+        }
+        
+        // 점수순 정렬
+        function sortByScore() {
+            if (currentSort === 'score') return;
+            currentSort = 'score';
+            
+            // 버튼 활성화 상태 변경
+            document.querySelectorAll('.sort-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // 뉴스 카드들 가져오기
+            const container = document.getElementById('news-container');
+            const cards = Array.from(container.getElementsByClassName('news-card'));
+            
+            // 점수순 정렬 (높은 점수가 위, 같은 점수면 최신순)
+            cards.sort((a, b) => {
+                const scoreA = parseFloat(a.dataset.score);
+                const scoreB = parseFloat(b.dataset.score);
+                
+                if (scoreB !== scoreA) {
+                    return scoreB - scoreA;  // 점수 내림차순
+                } else {
+                    // 같은 점수면 시간순
+                    const timeA = new Date(a.dataset.time);
+                    const timeB = new Date(b.dataset.time);
+                    return timeB - timeA;  // 최신이 위
+                }
+            });
+            
+            // 다시 배치
+            cards.forEach(card => container.appendChild(card));
+            
+            // 스크롤 애니메이션
+            smoothScroll();
+        }
+        
+        // 부드러운 스크롤
+        function smoothScroll() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
